@@ -1,6 +1,7 @@
-import { Fish } from 'lucide-react';
+import { Fish, ShoppingCart } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from './ui/button';
+import { CartSheet } from './CartSheet';
 
 export function Header() {
   return (
@@ -12,6 +13,9 @@ export function Header() {
             FinFinder
           </span>
         </Link>
+        <div className="flex items-center gap-4">
+            <CartSheet />
+        </div>
       </div>
     </header>
   );

@@ -43,7 +43,7 @@ export default function FishDetailPage({ params }: { params: { id: string } }) {
               {fish.longDescription}
             </p>
             <div className="mt-auto pt-8">
-              <FishQuantityClient />
+              <FishQuantityClient fish={fish} />
             </div>
           </div>
         </div>

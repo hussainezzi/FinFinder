@@ -5,10 +5,14 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { Minus, Plus, ShoppingCart } from 'lucide-react';
+import { useDispatch } from 'react-redux';
+import { addItem } from '@/lib/redux/cartSlice';
+import type { Fish } from '@/lib/types';
 
-export function FishQuantityClient() {
+export function FishQuantityClient({ fish }: { fish: Fish }) {
   const [quantity, setQuantity] = useState(1);
   const { toast } = useToast();
+  const dispatch = useDispatch();
 
   const handleDecrement = () => {
     setQuantity((prev) => Math.max(1, prev - 1));
@@ -19,9 +23,10 @@ export function FishQuantityClient() {
   };
 
   const handleAddToCart = () => {
+    dispatch(addItem({ ...fish, quantity }));
     toast({
         title: "Added to Cart!",
-        description: `You've added ${quantity} lb(s) to your cart.`,
+        description: `You've added ${quantity} lb(s) of ${fish.name} to your cart.`,
     })
   }
 

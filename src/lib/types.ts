@@ -6,3 +6,7 @@ export interface Fish {
   longDescription: string;
   dataAiHint: string;
 }
+
+export interface CartItem extends Fish {
+    quantity: number;
+}
